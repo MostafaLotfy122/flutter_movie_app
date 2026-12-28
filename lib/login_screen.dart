@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../services/auth_service.dart';
+import '../services/firebase_auth_service.dart';
 import 'forget_password_screen.dart';
 import 'register_screen.dart';
 
@@ -44,8 +44,10 @@ class _LoginScreenState extends State<LoginScreen> {
       'loginGoogle': 'تسجيل الدخول بواسطة جوجل',
       'emailError': 'من فضلك أدخل بريد إلكتروني صحيح',
       'loginError': 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
-    }
+    },
   };
+
+  final FirebaseAuthService _auth = FirebaseAuthService();
 
   String getText(String key) => texts[selectedLanguage]![key]!;
 
@@ -81,15 +83,15 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    // Attempt login
-    final success = await AuthService.loginUser(email, password);
+    // Attempt login with Firebase
+    final user = await _auth.loginWithEmail(email, password);
 
     setState(() {
       isLoading = false;
     });
 
-    if (success) {
-      // Navigate to home screen
+    if (user != null) {
+      // Navigate to home screen and remove login from history so back dont return us to login
       Navigator.pushReplacementNamed(context, '/home');
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -109,12 +111,13 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 19),
           child: SingleChildScrollView(
+            //make it scrollable
             child: Column(
               children: [
                 const SizedBox(height: 100),
                 Image.asset(
                   'assets/images/movielogo.png',
-                  width: 120,
+                  width: 120, //height will adjust
                 ),
                 const SizedBox(height: 60),
 
@@ -151,12 +154,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     errorText: emailError ? getText('emailError') : null,
                     hintStyle: const TextStyle(color: Colors.grey),
                   ),
-                  style: const TextStyle(color: Colors.white),
+                  style: const TextStyle(color: Colors.white), //el user byktebo
                 ),
 
                 const SizedBox(height: 16),
 
-                //  PASSWORD 
+                //  PASSWORD
                 TextField(
                   controller: passwordController,
                   obscureText: !passwordVisible,
@@ -192,7 +195,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderSide: const BorderSide(
-                          color: Color(0xFFF6BD00), width: 1),
+                        color: Color(0xFFF6BD00),
+                        width: 1,
+                      ),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     hintStyle: const TextStyle(color: Colors.grey),
@@ -222,7 +227,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 16),
 
-                //  LOGIN BUTTON 
+                //  LOGIN BUTTON
                 SizedBox(
                   width: double.infinity,
                   height: 56,
@@ -243,14 +248,16 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: Text(
                             getText('login'),
                             style: const TextStyle(
-                                color: Colors.black, fontSize: 18),
+                              color: Colors.black,
+                              fontSize: 18,
+                            ),
                           ),
                         ),
                 ),
 
                 const SizedBox(height: 16),
 
-                //  CREATE ACCOUNT 
+                //  CREATE ACCOUNT
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -277,12 +284,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 16),
 
-                //  OR 
+                //  OR
                 Row(
                   children: [
                     Expanded(
-                        child: Container(
-                            height: 1, color: const Color(0xFFF6BD00))),
+                      child: Container(
+                        height: 1,
+                        color: const Color(0xFFF6BD00),
+                      ),
+                    ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       child: Text(
@@ -291,14 +301,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     Expanded(
-                        child: Container(
-                            height: 1, color: const Color(0xFFF6BD00))),
+                      child: Container(
+                        height: 1,
+                        color: const Color(0xFFF6BD00),
+                      ),
+                    ),
                   ],
                 ),
 
                 const SizedBox(height: 16),
 
-                //  GOOGLE LOGIN 
+                //  GOOGLE LOGIN
                 SizedBox(
                   width: double.infinity,
                   height: 56,
@@ -328,15 +341,17 @@ class _LoginScreenState extends State<LoginScreen> {
                 GestureDetector(
                   onTap: () {
                     setState(() {
-                      selectedLanguage =
-                          selectedLanguage == 'en' ? 'ar' : 'en';
+                      selectedLanguage = selectedLanguage == 'en' ? 'ar' : 'en';
                     });
                   },
                   child: Container(
                     width: 91,
                     height: 38,
                     decoration: BoxDecoration(
-                      border: Border.all(color: const Color(0xFFF6BD00), width: 2),
+                      border: Border.all(
+                        color: const Color(0xFFF6BD00),
+                        width: 2,
+                      ),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
@@ -347,24 +362,30 @@ class _LoginScreenState extends State<LoginScreen> {
                             shape: BoxShape.circle,
                             border: selectedLanguage == 'en'
                                 ? Border.all(
-                                    color: const Color(0xFFF6BD00), width: 2)
+                                    color: const Color(0xFFF6BD00),
+                                    width: 2,
+                                  )
                                 : null,
                           ),
                           child: Image.asset(
-                              'assets/images/amercanflag.png',
-                              width: 24),
+                            'assets/images/amercanflag.png',
+                            width: 24,
+                          ),
                         ),
                         Container(
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: selectedLanguage == 'ar'
                                 ? Border.all(
-                                    color: const Color(0xFFF6BD00), width: 2)
+                                    color: const Color(0xFFF6BD00),
+                                    width: 2,
+                                  )
                                 : null,
                           ),
                           child: Image.asset(
-                              'assets/images/egyptflag.jpg',
-                              width: 24),
+                            'assets/images/egyptflag.jpg',
+                            width: 24,
+                          ),
                         ),
                       ],
                     ),

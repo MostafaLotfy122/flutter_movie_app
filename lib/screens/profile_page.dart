@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'edit_profile_page.dart';
-import '../services/auth_service.dart';
+import '../services/firebase_auth_service.dart';
 import '../models/movie.dart';
 import 'movie_details_screen.dart';
 
@@ -26,6 +27,8 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
   String userAvatar = 'assets/images/gamer1.png';
   int _selectedNavIndex = 3;
 
+  final FirebaseAuthService _auth = FirebaseAuthService();
+
   @override
   void initState() {
     super.initState();
@@ -42,17 +45,24 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
 
   Future<void> _loadUserData() async {
     try {
-      final user = await AuthService.getCurrentUser();
-      if (user != null) {
-        setState(() {
-          userName = user.name.isNotEmpty ? user.name : 'User';
-          userPhone = user.phone ?? '';
-          userAvatar = user.avatar.isNotEmpty ? user.avatar : 'assets/images/gamer1.png';
-        });
+      User? firebaseUser = FirebaseAuth.instance.currentUser;
+      
+      if (firebaseUser != null) {
+        DocumentSnapshot userDoc = await FirebaseFirestore.instance
+            .collection('users')
+            .doc(firebaseUser.uid)
+            .get();
+        
+        if (userDoc.exists) {
+          setState(() {
+            userName = userDoc['name'] ?? 'User';
+            userPhone = userDoc['phone'] ?? '';
+            userAvatar = userDoc['avatar'] ?? 'assets/images/gamer1.png';
+          });
+        }
       }
     } catch (e) {
       print('Error loading user data: $e');
-      // Use defaults if error occurs
       setState(() {
         userName = 'User';
         userPhone = '';
@@ -69,14 +79,28 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
         isLoadingWatchList = true;
       });
 
-      await Future.delayed(const Duration(milliseconds: 300));
+      final prefs = await SharedPreferences.getInstance();
+      final watchListJson = prefs.getString('watch_list');
+      
+      if (watchListJson != null && watchListJson.isNotEmpty) {
+        final watchListData = json.decode(watchListJson) as List;
+        final loadedMovies = watchListData.map((movieJson) => Movie.fromJson(movieJson)).toList();
+        
+        setState(() {
+          watchListMovies = loadedMovies;
+        });
+      } else {
+        setState(() {
+          watchListMovies = [];
+        });
+      }
       
       setState(() {
-        watchListMovies = [];
         isLoadingWatchList = false;
         isLoading = false;
       });
     } catch (e) {
+      print('Error loading watch list: $e');
       setState(() {
         isLoadingWatchList = false;
         isLoading = false;
@@ -155,7 +179,7 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
           ),
           TextButton(
             onPressed: () async {
-              await AuthService.logout();
+              await _auth.signOut();
               Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
             },
             child: const Text(
@@ -245,6 +269,7 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
                                           userPhone = phone;
                                           userAvatar = avatar;
                                         });
+                                        _loadUserData();
                                       },
                                     ),
                                   ),
@@ -415,12 +440,10 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
 
     if (watchListMovies.isEmpty) {
       return Center(
-        child: Image.asset(
-          'assets/images/empty_watchlist.png',
-          width: 150,
-          height: 150,
-          errorBuilder: (context, error, stackTrace) {
-            return Container(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
               width: 150,
               height: 150,
               decoration: BoxDecoration(
@@ -428,12 +451,30 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const Icon(
-                Icons.movie_outlined,
+                Icons.playlist_add,
                 size: 60,
                 color: Color(0xFFF6BD00),
               ),
-            );
-          },
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'Your Watch List is empty',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'Watch movies to add them here',
+              style: TextStyle(
+                color: Colors.grey,
+                fontSize: 14,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
         ),
       );
     }
@@ -453,7 +494,7 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
       },
     );
   }
-
+  
   Widget _buildHistoryTab() {
     if (isLoadingHistory) {
       return const Center(
@@ -519,161 +560,205 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
     );
   }
 
-  Widget _buildMovieGridItem(Movie movie, {required bool isWatchList, required int index}) {
-    return GestureDetector(
-      onTap: () {
-        _saveToHistory(movie);
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => MovieDetailsScreen(movie: movie),
-          ),
-        );
-      },
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.5),
-              blurRadius: 8,
-              offset: const Offset(0, 4),
-            ),
-          ],
+Widget _buildMovieGridItem(Movie movie, {required bool isWatchList, required int index}) {
+  // Debug print to check poster URL
+  print('Movie: ${movie.title}, Poster: ${movie.poster}');
+  
+  return GestureDetector(
+    onTap: () {
+      _saveToHistory(movie);
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => MovieDetailsScreen(movie: movie),
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Stack(
-            children: [
-              Image.network(
-                movie.poster.isNotEmpty
-                    ? movie.poster
-                    : 'https://via.placeholder.com/300x430/1a1a1a/FFFFFF?text=No+Poster',
-                width: double.infinity,
-                height: double.infinity,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    color: const Color(0xFF1A1A1A),
-                    child: const Center(
-                      child: Icon(
-                        Icons.movie_outlined,
-                        color: Color(0xFFF6BD00),
-                        size: 40,
-                      ),
-                    ),
-                  );
-                },
-              ),
-              
-              Positioned(
-                top: 8,
-                left: 8,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.7),
-                    borderRadius: BorderRadius.circular(20),
+      );
+    },
+    child: Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.5),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Stack(
+          children: [
+            // Movie Poster - IMPROVED
+            Image.network(
+              movie.poster.isNotEmpty
+                  ? movie.poster
+                  : 'https://image.tmdb.org/t/p/w500/wwemzKWzjKYJFfCeiB57q3r4Bcm.png',
+              width: double.infinity,
+              height: double.infinity,
+              fit: BoxFit.cover,
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) return child;
+                return Center(
+                  child: CircularProgressIndicator(
+                    value: loadingProgress.expectedTotalBytes != null
+                        ? loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes!
+                        : null,
+                    color: Colors.yellow,
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.star,
-                        color: Color(0xFFF6BD00),
-                        size: 14,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        movie.rating.toStringAsFixed(1),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
+                );
+              },
+              errorBuilder: (context, error, stackTrace) {
+                print('Error loading poster for ${movie.title}: $error');
+                return Container(
+                  color: const Color(0xFF1A1A1A),
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.movie_outlined,
+                          color: Color(0xFFF6BD00),
+                          size: 40,
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              
-              Positioned(
-                bottom: 0,
-                left: 0,
-                right: 0,
-                child: Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.only(
-                      bottomLeft: Radius.circular(12),
-                      bottomRight: Radius.circular(12),
-                    ),
-                    gradient: LinearGradient(
-                      begin: Alignment.bottomCenter,
-                      end: Alignment.topCenter,
-                      colors: [
-                        Colors.black.withOpacity(0.9),
-                        Colors.transparent,
+                        const SizedBox(height: 8),
+                        Text(
+                          movie.title,
+                          style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: 12,
+                          ),
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                        ),
                       ],
                     ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        movie.title,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                );
+              },
+            ),
+            
+            // Rating Badge
+            Positioned(
+              top: 8,
+              left: 8,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(0.7),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.star,
+                      color: Color(0xFFF6BD00),
+                      size: 14,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      movie.rating.toStringAsFixed(1),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '(${movie.year})',
-                        style: const TextStyle(
-                          color: Colors.grey,
-                          fontSize: 12,
-                        ),
-                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            
+            // Movie Info at Bottom
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.only(
+                    bottomLeft: Radius.circular(12),
+                    bottomRight: Radius.circular(12),
+                  ),
+                  gradient: LinearGradient(
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.topCenter,
+                    colors: [
+                      Colors.black.withOpacity(0.9),
+                      Colors.transparent,
                     ],
                   ),
                 ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      movie.title,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '(${movie.year})',
+                      style: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              
-              if (isWatchList)
-                Positioned(
-                  top: 8,
-                  right: 8,
-                  child: GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        watchListMovies.removeAt(index);
-                      });
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.7),
-                        shape: BoxShape.circle,
+            ),
+            
+            // Remove button for Watch List only
+            if (isWatchList)
+              Positioned(
+                top: 8,
+                right: 8,
+                child: GestureDetector(
+                  onTap: () async {
+                    setState(() {
+                      watchListMovies.removeAt(index);
+                    });
+                    
+                    final prefs = await SharedPreferences.getInstance();
+                    final watchListJson = json.encode(watchListMovies.map((m) => m.toJson()).toList());
+                    await prefs.setString('watch_list', watchListJson);
+                    
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Removed from Watch List'),
+                        backgroundColor: Colors.orange,
                       ),
-                      child: const Icon(
-                        Icons.close,
-                        color: Colors.red,
-                        size: 18,
-                      ),
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.7),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.close,
+                      color: Colors.red,
+                      size: 18,
                     ),
                   ),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
-    );
-  }
-
+    ),
+  );
+}
   Widget _buildNavItem(IconData icon, String label, int index) {
     final isSelected = _selectedNavIndex == index;
     return GestureDetector(

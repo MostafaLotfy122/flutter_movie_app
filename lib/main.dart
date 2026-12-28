@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'splash_screen.dart';
 import 'onboarding_screen.dart';
 import 'login_screen.dart';
@@ -11,7 +13,11 @@ import 'screens/movie_details_screen.dart';
 import 'screens/profile_page.dart';  
 import 'models/movie.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MovieApp());
 }
 

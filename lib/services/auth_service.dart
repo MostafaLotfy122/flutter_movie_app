@@ -1,4 +1,4 @@
-import 'dart:convert';
+import 'dart:convert'; //for encode and decode
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user.dart';
 
@@ -10,31 +10,31 @@ class AuthService {
   static Future<bool> registerUser(User user) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      
+
       // Get existing users
       final usersJson = prefs.getString(_usersKey);
       List<User> users = [];
-      
+
       if (usersJson != null && usersJson.isNotEmpty) {
         final List<dynamic> usersList = json.decode(usersJson);
         users = usersList.map((userJson) => User.fromJson(userJson)).toList();
-        
+
         // Check if email already exists
         if (users.any((existingUser) => existingUser.email == user.email)) {
           return false; // Email already registered
         }
       }
-      
+
       // Add new user
       users.add(user);
-      
+
       // Save updated users list
       final updatedUsersJson = json.encode(
-        users.map((user) => user.toJson()).toList()
+        users.map((user) => user.toJson()).toList(),
       );
-      
+
       await prefs.setString(_usersKey, updatedUsersJson);
-      
+
       return true;
     } catch (e) {
       print('Error registering user: $e');
@@ -47,14 +47,16 @@ class AuthService {
     try {
       final prefs = await SharedPreferences.getInstance();
       final usersJson = prefs.getString(_usersKey);
-      
+
       if (usersJson == null || usersJson.isEmpty) {
         return false; // No users registered
       }
-      
+
       final List<dynamic> usersList = json.decode(usersJson);
-      final List<User> users = usersList.map((userJson) => User.fromJson(userJson)).toList();
-      
+      final List<User> users = usersList
+          .map((userJson) => User.fromJson(userJson))
+          .toList();
+
       // Find user by email and password
       final user = users.firstWhere(
         (user) => user.email == email && user.password == password,
@@ -68,14 +70,14 @@ class AuthService {
           createdAt: DateTime.now(),
         ),
       );
-      
+
       if (user.id.isEmpty) {
         return false; // User not found
       }
-      
-      // Save current user
+
+      // Save current user in shared pref
       await prefs.setString(_currentUserKey, json.encode(user.toJson()));
-      
+
       return true;
     } catch (e) {
       print('Error logging in: $e');
@@ -88,11 +90,11 @@ class AuthService {
     try {
       final prefs = await SharedPreferences.getInstance();
       final userJson = prefs.getString(_currentUserKey);
-      
+
       if (userJson == null || userJson.isEmpty) {
         return null;
       }
-      
+
       return User.fromJson(json.decode(userJson));
     } catch (e) {
       print('Error getting current user: $e');
@@ -117,14 +119,16 @@ class AuthService {
     try {
       final prefs = await SharedPreferences.getInstance();
       final usersJson = prefs.getString(_usersKey);
-      
+
       if (usersJson == null || usersJson.isEmpty) {
         return false;
       }
-      
+
       final List<dynamic> usersList = json.decode(usersJson);
-      final List<User> users = usersList.map((userJson) => User.fromJson(userJson)).toList();
-      
+      final List<User> users = usersList
+          .map((userJson) => User.fromJson(userJson))
+          .toList();
+
       return users.any((user) => user.email == email);
     } catch (e) {
       print('Error checking email: $e');
@@ -137,11 +141,11 @@ class AuthService {
     try {
       final prefs = await SharedPreferences.getInstance();
       final usersJson = prefs.getString(_usersKey);
-      
+
       if (usersJson == null || usersJson.isEmpty) {
         return [];
       }
-      
+
       final List<dynamic> usersList = json.decode(usersJson);
       return usersList.map((userJson) => User.fromJson(userJson)).toList();
     } catch (e) {
@@ -159,11 +163,11 @@ class AuthService {
     try {
       final prefs = await SharedPreferences.getInstance();
       final currentUserJson = prefs.getString(_currentUserKey);
-      
+
       if (currentUserJson != null) {
         final userMap = json.decode(currentUserJson);
         final currentUser = User.fromJson(userMap);
-        
+
         // Update user data
         final updatedUser = User(
           id: currentUser.id,
@@ -174,28 +178,33 @@ class AuthService {
           avatar: avatar,
           createdAt: currentUser.createdAt,
         );
-        
-        await prefs.setString(_currentUserKey, json.encode(updatedUser.toJson()));
-        
+
+        await prefs.setString(
+          _currentUserKey,
+          json.encode(updatedUser.toJson()),
+        );
+
         final usersJson = prefs.getString(_usersKey);
         if (usersJson != null) {
           final List<dynamic> usersList = json.decode(usersJson);
-          final List<User> users = usersList.map((userJson) => User.fromJson(userJson)).toList();
-          
+          final List<User> users = usersList
+              .map((userJson) => User.fromJson(userJson))
+              .toList();
+
           for (int i = 0; i < users.length; i++) {
             if (users[i].id == currentUser.id) {
               users[i] = updatedUser;
               break;
             }
           }
-          
+
           // Save updated users list
           final updatedUsersJson = json.encode(
-            users.map((user) => user.toJson()).toList()
+            users.map((user) => user.toJson()).toList(),
           );
           await prefs.setString(_usersKey, updatedUsersJson);
         }
-        
+
         return true;
       }
       return false;

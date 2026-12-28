@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../services/auth_service.dart';
+import '../services/firebase_auth_service.dart';
 
-class ForgetPasswordScreen extends StatelessWidget {
-  ForgetPasswordScreen({super.key});
-  
+class ForgetPasswordScreen extends StatefulWidget {
+  const ForgetPasswordScreen({super.key});
+
+  @override
+  State<ForgetPasswordScreen> createState() => _ForgetPasswordScreenState();
+}
+
+class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   final TextEditingController emailController = TextEditingController();
+  bool isLoading = false;
+  final FirebaseAuthService _auth = FirebaseAuthService();
 
   bool isValidEmail(String email) {
     return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email);
@@ -34,10 +41,13 @@ class ForgetPasswordScreen extends StatelessWidget {
       return;
     }
 
-    // Check if email exists
-    final emailExists = await AuthService.emailExists(email);
-    
-    if (emailExists) {
+    setState(() => isLoading = true);
+
+    bool success = await _auth.sendPasswordResetEmail(email);
+
+    setState(() => isLoading = false);
+
+    if (success) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text("Password reset instructions sent to $email"),
@@ -45,7 +55,7 @@ class ForgetPasswordScreen extends StatelessWidget {
           duration: const Duration(seconds: 2),
         ),
       );
-      
+
       // Clear field and go back after delay
       emailController.clear();
       Future.delayed(const Duration(seconds: 2), () {
@@ -105,7 +115,8 @@ class ForgetPasswordScreen extends StatelessWidget {
             TextField(
               controller: emailController,
               keyboardType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.done,
+              textInputAction:
+                  TextInputAction.done, //El button el by2fel keyboard
               style: const TextStyle(color: Colors.white),
               inputFormatters: [
                 FilteringTextInputFormatter.deny(RegExp(r'\s')),
@@ -128,24 +139,30 @@ class ForgetPasswordScreen extends StatelessWidget {
             // Verify Email Button
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xffF6BD00),
-                  foregroundColor: Colors.black,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: () => verifyEmail(context),
-                child: const Text(
-                  "Verify Email",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
+              child: isLoading
+                  ? const Center(
+                      child: CircularProgressIndicator(
+                        color: Color(0xffF6BD00),
+                      ),
+                    )
+                  : ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xffF6BD00),
+                        foregroundColor: Colors.black,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      onPressed: () => verifyEmail(context),
+                      child: const Text(
+                        "Verify Email",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
             ),
           ],
         ),

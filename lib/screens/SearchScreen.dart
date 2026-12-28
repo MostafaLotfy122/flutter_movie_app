@@ -15,14 +15,14 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  int _selectedNavIndex = 1; 
+  final int _selectedNavIndex = 1; 
   final TextEditingController _searchController = TextEditingController();
   List<Movie> _allMovies = [];
   List<Movie> _searchResults = [];
   bool _isLoading = true;
   bool _isSearching = false;
   bool _hasSearched = false;
-  String _error = '';
+  final String _error = '';
 
   @override
   void initState() {

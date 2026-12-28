@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Movie> _dramaMovies = [];
   List<Movie> _horrorMovies = [];
   bool _isLoading = true;
-  String _error = '';
+  final String _error = '';
   
   bool _showAllActionMovies = false;
   bool _showAllComedyMovies = false;
@@ -169,6 +169,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BNDE3ODcxYzMtY2YzZC00NmNlLWJiNDMtZDViZWM2MzIxZDYwXkEyXkFqcGdeQXVyNjAwNDUxODI@._V1_.jpg',
         genres: ['Drama'],
         cast: ['Tim Robbins', 'Morgan Freeman', 'Bob Gunton'],
+        synopsis: 'Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.',
+        duration: 142,
+        director: 'Frank Darabont',
       ),
       Movie(
         id: 2,
@@ -178,6 +181,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmUtYTAwNi00MTYxLWJmNWYtYzZlODY3ZTk3OTFlXkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_.jpg',
         genres: ['Crime', 'Drama'],
         cast: ['Marlon Brando', 'Al Pacino', 'James Caan'],
+        synopsis: 'The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.',
+        duration: 175,
+        director: 'Francis Ford Coppola',
       ),
     ];
   }
@@ -194,6 +200,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BN2EwM2I5OWMtMGQyMi00Zjg1LWJkNTctZTdjYTA4OGUwZjMyXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg',
             genres: ['Action', 'Adventure'],
             cast: ['Tom Hardy', 'Charlize Theron', 'Nicholas Hoult'],
+            synopsis: 'In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler in search for her homeland with the aid of a group of female prisoners, a psychotic worshipper, and a drifter named Max.',
+            duration: 120,
+            director: 'George Miller',
           ),
           Movie(
             id: 5,
@@ -203,6 +212,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BMTU2NjA1ODgzMF5BMl5BanBnXkFtZTgwMTM2MTI4MjE@._V1_.jpg',
             genres: ['Action', 'Thriller'],
             cast: ['Keanu Reeves', 'Michael Nyqvist', 'Alfie Allen'],
+            synopsis: 'An ex-hitman comes out of retirement to track down the gangsters who killed his dog and stole his car.',
+            duration: 101,
+            director: 'Chad Stahelski',
           ),
           Movie(
             id: 6,
@@ -212,6 +224,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BNzQzOTk3OTAtNDQ0Zi00ZTVkLWI0MTEtMDllZjNkYzNjNTc4L2ltYWdlXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_.jpg',
             genres: ['Action', 'Sci-Fi'],
             cast: ['Keanu Reeves', 'Laurence Fishburne', 'Carrie-Anne Moss'],
+            synopsis: 'A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.',
+            duration: 136,
+            director: 'Lana Wachowski',
           ),
           Movie(
             id: 7,
@@ -221,6 +236,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BMDliMmNhNDEtODUyOS00MjNlLTgxODEtN2U3NzIxMGVkZTA1L2ltYWdlXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_.jpg',
             genres: ['Action', 'Drama'],
             cast: ['Russell Crowe', 'Joaquin Phoenix', 'Connie Nielsen'],
+            synopsis: 'A former Roman General sets out to exact vengeance against the corrupt emperor who murdered his family and sent him into slavery.',
+            duration: 155,
+            director: 'Ridley Scott',
           ),
           Movie(
             id: 8,
@@ -230,6 +248,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BMjAzNTkzNjcxNl5BMl5BanBnXkFtZTYwNDA4NjE3._V1_.jpg',
             genres: ['Action', 'Drama'],
             cast: ['Gerard Butler', 'Lena Headey', 'David Wenham'],
+            synopsis: 'King Leonidas of Sparta and a force of 300 men fight the Persians at Thermopylae in 480 B.C.',
+            duration: 117,
+            director: 'Zack Snyder',
           ),
         ];
       
@@ -243,6 +264,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BMTc0NjIyMjA2OF5BMl5BanBnXkFtZTcwMzIxNDE1MQ@@._V1_.jpg',
             genres: ['Comedy'],
             cast: ['Jonah Hill', 'Michael Cera', 'Christopher Mintz-Plasse'],
+            synopsis: 'Two co-dependent high school seniors are forced to deal with separation anxiety after their plan to stage a booze-soaked party goes awry.',
+            duration: 113,
+            director: 'Greg Mottola',
           ),
           Movie(
             id: 102,
@@ -252,6 +276,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BNGQwZjg5YmYtY2VkNC00NzliLTljYTctNzI5NmU3MjE2ODQzXkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_.jpg',
             genres: ['Comedy'],
             cast: ['Bradley Cooper', 'Ed Helms', 'Zach Galifianakis'],
+            synopsis: 'Three buddies wake up from a bachelor party in Las Vegas, with no memory of the previous night and the bachelor missing. They must make their way around the city to find their friend before his wedding.',
+            duration: 100,
+            director: 'Todd Phillips',
           ),
           Movie(
             id: 103,
@@ -261,6 +288,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BMjAyOTMyMzUxNl5BMl5BanBnXkFtZTcwODI4NDk2NA@@._V1_.jpg',
             genres: ['Comedy'],
             cast: ['Kristen Wiig', 'Maya Rudolph', 'Rose Byrne'],
+            synopsis: 'Competition between the maid of honor and a bridesmaid, over who is the bride\'s best friend, threatens to upend the life of an out-of-work pastry chef.',
+            duration: 125,
+            director: 'Paul Feig',
           ),
           Movie(
             id: 104,
@@ -270,6 +300,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BODViZDg3ZjgtNzBhMi00M2M1LWIzNmQtY2UwZWI1ZDQ2NWRjXkEyXkFqcGdeQXVyMTQxNzMzNDI@._V1_.jpg',
             genres: ['Comedy'],
             cast: ['Will Ferrell', 'John C. Reilly', 'Mary Steenburgen'],
+            synopsis: 'Two aimless middle-aged losers still living at home are forced against their will to become roommates when their parents marry.',
+            duration: 98,
+            director: 'Adam McKay',
           ),
           Movie(
             id: 105,
@@ -279,6 +312,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BMTQ2MzYwMzk5Ml5BMl5BanBnXkFtZTcwOTI4NzUyMw@@._V1_.jpg',
             genres: ['Comedy'],
             cast: ['Will Ferrell', 'Christina Applegate', 'Steve Carell'],
+            synopsis: 'Ron Burgundy is San Diego\'s top-rated newsman in the 1970s. When an ambitious new female reporter joins the team, it threatens his status and sends him into a rage.',
+            duration: 94,
+            director: 'Adam McKay',
           ),
         ];
       
@@ -292,6 +328,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BNWIwODRlZTUtY2U3ZS00Yzg1LWJhNzYtMmZiYmEyNmU1NjMzXkEyXkFqcGdeQXVyMTQxNzMzNDI@._V1_.jpg',
             genres: ['Drama'],
             cast: ['Tom Hanks', 'Robin Wright', 'Gary Sinise'],
+            synopsis: 'The presidencies of Kennedy and Johnson, the Vietnam War, the Watergate scandal and other historical events unfold from the perspective of an Alabama man with an IQ of 75.',
+            duration: 142,
+            director: 'Robert Zemeckis',
           ),
           Movie(
             id: 202,
@@ -301,6 +340,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BMTUxMzQyNjA5MF5BMl5BanBnXkFtZTYwOTU2NTY3._V1_.jpg',
             genres: ['Drama'],
             cast: ['Tom Hanks', 'Michael Clarke Duncan', 'David Morse'],
+            synopsis: 'A supernatural tale set on death row in a Southern prison, where gentle giant John Coffey possesses a mysterious gift.',
+            duration: 189,
+            director: 'Frank Darabont',
           ),
           Movie(
             id: 203,
@@ -310,6 +352,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BNDE4OTMxMTctNmRhYy00NWE2LTg3YzItYTk3M2UwOTU5Njg4XkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_.jpg',
             genres: ['Drama'],
             cast: ['Liam Neeson', 'Ben Kingsley', 'Ralph Fiennes'],
+            synopsis: 'In German-occupied Poland during World War II, industrialist Oskar Schindler gradually becomes concerned for his Jewish workforce after witnessing their persecution by the Nazis.',
+            duration: 195,
+            director: 'Steven Spielberg',
           ),
           Movie(
             id: 206,
@@ -319,6 +364,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BMWMwMGQzZTItY2JlNC00OWZiLWIyMDctNDk2ZDQ2YjRjMWQ0XkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_.jpg',
             genres: ['Drama', 'Crime'],
             cast: ['Al Pacino', 'Robert De Niro', 'Robert Duvall'],
+            synopsis: 'The early life and career of Vito Corleone in 1920s New York City is portrayed, while his son, Michael, expands and tightens his grip on the family crime syndicate.',
+            duration: 202,
+            director: 'Francis Ford Coppola',
           ),
           Movie(
             id: 207,
@@ -328,6 +376,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BMTI1MTY2OTIxNV5BMl5BanBnXkFtZTYwNjQ4NjY3._V1_.jpg',
             genres: ['Drama', 'Thriller'],
             cast: ['Leonardo DiCaprio', 'Matt Damon', 'Jack Nicholson'],
+            synopsis: 'An undercover state cop who has infiltrated an Irish gang and a mole in the police force working for the same mob race to track down and identify each other before being exposed.',
+            duration: 151,
+            director: 'Martin Scorsese',
           ),
         ];
       
@@ -341,6 +392,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BMjUxMDQwNjcyNl5BMl5BanBnXkFtZTgwNzcwMzc0MTI@._V1_.jpg',
             genres: ['Horror'],
             cast: ['Daniel Kaluuya', 'Allison Williams', 'Bradley Whitford'],
+            synopsis: 'A young African-American visits his white girlfriend\'s parents for the weekend, where his simmering uneasiness about their reception of him eventually reaches a boiling point.',
+            duration: 104,
+            director: 'Jordan Peele',
           ),
           Movie(
             id: 302,
@@ -350,6 +404,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BMjI0MDMzNTQ0M15BMl5BanBnXkFtZTgwMTM5NzM3NDM@._V1_.jpg',
             genres: ['Horror'],
             cast: ['Emily Blunt', 'John Krasinski', 'Millicent Simmonds'],
+            synopsis: 'In a post-apocalyptic world, a family is forced to live in silence while hiding from monsters with ultra-sensitive hearing.',
+            duration: 90,
+            director: 'John Krasinski',
           ),
           Movie(
             id: 303,
@@ -359,6 +416,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BOTU5MDg3OGItZWQ1Ny00ZGVmLTg2YTUtMzBkYzQ1YWIwZjlhXkEyXkFqcGdeQXVyNTAzMTY4MDA@._V1_.jpg',
             genres: ['Horror'],
             cast: ['Toni Collette', 'Milly Shapiro', 'Gabriel Byrne'],
+            synopsis: 'A grieving family is haunted by tragic and disturbing occurrences after the death of their secretive grandmother.',
+            duration: 127,
+            director: 'Ari Aster',
           ),
           Movie(
             id: 306,
@@ -368,6 +428,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BZWFlYmY2MGEtZjVkYS00YzU4LTg0YjQtYzY1ZGE3NTA5NGQxXkEyXkFqcGdeQXVyMTQxNzMzNDI@._V1_.jpg',
             genres: ['Horror', 'Drama'],
             cast: ['Jack Nicholson', 'Shelley Duvall', 'Danny Lloyd'],
+            synopsis: 'A family heads to an isolated hotel for the winter where a sinister presence influences the father into violence, while his psychic son sees horrific forebodings from both past and future.',
+            duration: 146,
+            director: 'Stanley Kubrick',
           ),
           Movie(
             id: 307,
@@ -377,6 +440,9 @@ class _HomeScreenState extends State<HomeScreen> {
             poster: 'https://m.media-amazon.com/images/M/MV5BNTQwNDM1YzItNDAxZC00NWY2LTk0M2UtNDIwNWI5OGUyNWUxXkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_.jpg',
             genres: ['Horror', 'Thriller'],
             cast: ['Anthony Perkins', 'Janet Leigh', 'Vera Miles'],
+            synopsis: 'A Phoenix secretary embezzles \$40,000 from her employer\'s client, goes on the run and checks into a remote motel run by a young man under the domination of his mother.',
+            duration: 109,
+            director: 'Alfred Hitchcock',
           ),
         ];
       
@@ -395,6 +461,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_.jpg',
         genres: ['Action', 'Adventure'],
         cast: ['Robert Downey Jr.', 'Chris Evans', 'Mark Ruffalo'],
+        synopsis: 'After the devastating events of Avengers: Infinity War, the universe is in ruins. With the help of remaining allies, the Avengers assemble once more in order to reverse Thanos\' actions and restore balance to the universe.',
+        duration: 181,
+        director: 'Anthony Russo',
       ),
       Movie(
         id: 11,
@@ -404,6 +473,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BZjRlNDUxZjAtOGQ4OC00OTNlLTgxNmQtYTBmMDgwZmNmNjkxXkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_.jpg',
         genres: ['Action', 'Thriller'],
         cast: ['Bruce Willis', 'Alan Rickman', 'Bonnie Bedelia'],
+        synopsis: 'A New York City police officer tries to save his estranged wife and several others taken hostage by terrorists during a Christmas party at the Nakatomi Plaza in Los Angeles.',
+        duration: 132,
+        director: 'John McTiernan',
       ),
       Movie(
         id: 12,
@@ -413,6 +485,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BMGU2NzRmZjUtOGUxYS00ZjdjLWEwZWItY2NlM2JhNjkxNTFmXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_.jpg',
         genres: ['Action', 'Sci-Fi'],
         cast: ['Arnold Schwarzenegger', 'Linda Hamilton', 'Edward Furlong'],
+        synopsis: 'A cyborg, identical to the one who failed to kill Sarah Connor, must now protect her teenage son, John Connor, from a more advanced and powerful cyborg.',
+        duration: 137,
+        director: 'James Cameron',
       ),
       Movie(
         id: 13,
@@ -422,6 +497,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_.jpg',
         genres: ['Action', 'Crime'],
         cast: ['Christian Bale', 'Heath Ledger', 'Aaron Eckhart'],
+        synopsis: 'When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.',
+        duration: 152,
+        director: 'Christopher Nolan',
       ),
       Movie(
         id: 14,
@@ -431,6 +509,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_.jpg',
         genres: ['Action', 'Sci-Fi'],
         cast: ['Leonardo DiCaprio', 'Joseph Gordon-Levitt', 'Ellen Page'],
+        synopsis: 'A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.',
+        duration: 148,
+        director: 'Christopher Nolan',
       ),
     ];
   }
@@ -445,6 +526,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BMjE1MDQ4MjI1OV5BMl5BanBnXkFtZTcwNzcwODAzMw@@._V1_.jpg',
         genres: ['Comedy'],
         cast: ['Lindsay Lohan', 'Rachel McAdams', 'Tina Fey'],
+        synopsis: 'Cady Heron is a hit with The Plastics, the A-list girl clique at her new school, until she makes the mistake of falling for Aaron Samuels, the ex-boyfriend of alpha Plastic Regina George.',
+        duration: 97,
+        director: 'Mark Waters',
       ),
       Movie(
         id: 107,
@@ -454,6 +538,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BNTZjNzRjMTMtZDMzNy00Y2ZjLTg0OTAtZjVhNzYyZmJjOTljXkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_.jpg',
         genres: ['Comedy', 'Action'],
         cast: ['Jonah Hill', 'Channing Tatum', 'Ice Cube'],
+        synopsis: 'A pair of underachieving cops are sent back to a local high school to blend in and bring down a synthetic drug ring.',
+        duration: 109,
+        director: 'Phil Lord',
       ),
     ];
   }
@@ -468,6 +555,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BMTQ5NjQ0NDI3NF5BMl5BanBnXkFtZTcwNDI0MjEzMw@@._V1_.jpg',
         genres: ['Drama'],
         cast: ['Will Smith', 'Jaden Smith', 'Thandie Newton'],
+        synopsis: 'A struggling salesman takes custody of his son as he\'s poised to begin a life-changing professional career.',
+        duration: 117,
+        director: 'Gabriele Muccino',
       ),
       Movie(
         id: 205,
@@ -477,6 +567,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BMzcwYWFkYzktZjAzNC00OGY1LWI4YTgtNzc5MzVjMDVmNjY0XkEyXkFqcGdeQXVyMTQxNzMzNDI@._V1_.jpg',
         genres: ['Drama'],
         cast: ['Russell Crowe', 'Ed Harris', 'Jennifer Connelly'],
+        synopsis: 'A brilliant but asocial mathematician accepts secret work in cryptography, and his life takes a turn for the nightmarish.',
+        duration: 135,
+        director: 'Ron Howard',
       ),
     ];
   }
@@ -491,6 +584,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BMTM3NjA1NDMyMV5BMl5BanBnXkFtZTcwMDQzNDMzOQ@@._V1_.jpg',
         genres: ['Horror'],
         cast: ['Patrick Wilson', 'Vera Farmiga', 'Ron Livingston'],
+        synopsis: 'Paranormal investigators Ed and Lorraine Warren work to help a family terrorized by a dark presence in their farmhouse.',
+        duration: 112,
+        director: 'James Wan',
       ),
       Movie(
         id: 305,
@@ -500,6 +596,9 @@ class _HomeScreenState extends State<HomeScreen> {
         poster: 'https://m.media-amazon.com/images/M/MV5BZDVkZmI0YzAtNzdjYi00ZjhhLWE1ODEtMWMzMWMzNDA0NmQ4XkEyXkFqcGdeQXVyNzYzODM3Mzg@._V1_.jpg',
         genres: ['Horror'],
         cast: ['Bill Skarsgård', 'Jaeden Martell', 'Finn Wolfhard'],
+        synopsis: 'In the summer of 1989, a group of bullied kids band together to destroy a shape-shifting monster, which disguises itself as a clown and preys on the children of Derry, Maine.',
+        duration: 135,
+        director: 'Andy Muschietti',
       ),
     ];
   }
@@ -607,7 +706,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // Movies Horizontal List
           SizedBox(
-            height: 240,
+            height: 290,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -643,6 +742,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               movie.poster.isNotEmpty
                                   ? movie.poster
                                   : 'https://via.placeholder.com/140x180/1a1a1a/FFFFFF?text=No+Poster',
+                        
                               fit: BoxFit.cover,
                               loadingBuilder: (context, child, loadingProgress) {
                                 if (loadingProgress == null) return child;
@@ -688,6 +788,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         // Movie Title
                         SizedBox(
                           width: 140,
+                          height: 45,
                           child: Text(
                             movie.title,
                             style: const TextStyle(
@@ -705,6 +806,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         // Rating
                         SizedBox(
                           width: 140,
+                          height: 25,
                           child: Row(
                             children: [
                               const Icon(
@@ -812,7 +914,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Column(
                       children: [
                         // "Available Now" Image
-                        Container(
+                        SizedBox(
                           height: 93,
                           child: Image.asset(
                             'assets/images/availablenow.png',
@@ -820,9 +922,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
 
-                        const SizedBox(height: 10), // Reduced from 20
+                        const SizedBox(height: 10),
 
-                        // MOVIE POSTER CAROUSEL - MOVED UP
+                        // MOVIE POSTER CAROUSEL
                         SizedBox(
                           width: 234,
                           height: 351,
@@ -927,7 +1029,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                               const SizedBox(height: 1), 
 
-                              Container(
+                              SizedBox(
                                 height: 146,
                                 child: Image.asset(
                                   'assets/images/watchnow.png',
@@ -972,7 +1074,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                   ),
 
-                  // Drama Movies Section with WORKING "See More"
                   _buildGenreSection(
                     title: 'Drama',
                     movies: _dramaMovies,
@@ -1023,56 +1124,56 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-Widget _buildNavItem(IconData icon, String label, int index) {
-  final isSelected = _selectedNavIndex == index;
-  return GestureDetector(
-    onTap: () {
-      setState(() {
-        _selectedNavIndex = index;
-      });
-      
-      if (index == 1) { // Search tab
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const SearchScreen(),
-          ),
-        );
-      } else if (index == 2) { // Browse tab
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const BrowseScreen(),
-          ),
-        );
-      } else if (index == 3) { // Profile tab
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const ProfilePage(),
-          ),
-        );
-      }
-    },
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(
-          icon,
-          color: isSelected ? Colors.yellow : Colors.grey[600],
-          size: 28,
-        ),
-        const SizedBox(height: 5),
-        Text(
-          label,
-          style: TextStyle(
+  Widget _buildNavItem(IconData icon, String label, int index) {
+    final isSelected = _selectedNavIndex == index;
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _selectedNavIndex = index;
+        });
+        
+        if (index == 1) { // Search tab
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const SearchScreen(),
+            ),
+          );
+        } else if (index == 2) { // Browse tab
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const BrowseScreen(),
+            ),
+          );
+        } else if (index == 3) { // Profile tab
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const ProfilePage(),
+            ),
+          );
+        }
+      },
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            icon,
             color: isSelected ? Colors.yellow : Colors.grey[600],
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
+            size: 28,
           ),
-        ),
-      ],
-    ),
-  );
-}
+          const SizedBox(height: 5),
+          Text(
+            label,
+            style: TextStyle(
+              color: isSelected ? Colors.yellow : Colors.grey[600],
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
-import '../services/auth_service.dart';
+import '../services/firebase_auth_service.dart';
 import '../models/user.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -16,7 +16,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   int selectedAvatarIndex = 1;
   final Random _random = Random();
 
-  //  generate unique user ID
+  // generate unique user ID (still used for local reference)
   String generateUserId() {
     final timestamp = DateTime.now().millisecondsSinceEpoch;
     final randomNumber = _random.nextInt(1000000);
@@ -24,16 +24,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   final List<String> avatarImages = [
-    "assets/images/gamer1.png",
-    "assets/images/gamer2.png",
-    "assets/images/gamer3.png",
+    "assets/images/avatar_1.png",
+    "assets/images/avatar_2.png",
+    "assets/images/avatar_3.png",
   ];
 
   // Controllers
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
   final TextEditingController phoneController = TextEditingController();
 
   // Error flags and messages
@@ -45,6 +46,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   String emailErrorMessage = '';
   String passwordErrorMessage = '';
   bool isLoading = false;
+
+  final FirebaseAuthService _auth = FirebaseAuthService();
 
   @override
   void dispose() {
@@ -61,7 +64,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     required IconData icon,
     bool isPassword = false,
     bool hideText = false,
-    VoidCallback? toggle,
+    VoidCallback? toggle, //OPTIONAL FUNCTION FOR EYE ICON TOGGLE
     TextInputType keyboardType = TextInputType.text,
     TextEditingController? controller,
     bool hasError = false,
@@ -87,8 +90,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
               )
             : null,
         filled: true,
-        fillColor:
-            hasError ? Colors.red.withOpacity(0.1) : const Color(0xFF1C1C1C),
+        fillColor: hasError
+            ? Colors.red.withOpacity(0.1)
+            : const Color(0xFF1C1C1C),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide.none,
@@ -107,10 +111,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   bool isValidPassword(String password) {
     return password.length >= 6;
-  }
-
-  Future<bool> checkEmailExists(String email) async {
-    return await AuthService.emailExists(email);
   }
 
   void validateFields() async {
@@ -153,15 +153,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         emailErrorMessage = 'Please enter a valid email';
       });
       isValid = false;
-    } else {
-      final emailExists = await checkEmailExists(email);
-      if (emailExists) {
-        setState(() {
-          emailError = true;
-          emailErrorMessage = 'Email already registered';
-        });
-        isValid = false;
-      }
     }
 
     // Password validation
@@ -211,53 +202,48 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> registerUser() async {
-    setState(() {
-      isLoading = true;
-    });
+    final name = nameController.text.trim();
+    final email = emailController.text.trim();
+    final password = passwordController.text.trim();
+    final phone = phoneController.text.trim();
+    final avatar = avatarImages[selectedAvatarIndex];
 
-    final user = User(
-      id: generateUserId(),
-      name: nameController.text.trim(),
-      email: emailController.text.trim(),
-      password: passwordController.text.trim(),
-      phone: phoneController.text.trim(),
-      avatar: avatarImages[selectedAvatarIndex],
-      createdAt: DateTime.now(),
+    setState(() => isLoading = true);
+
+    // Register with Firebase
+    final user = await _auth.registerWithEmail(
+      email,
+      password,
+      name,
+      phone,
+      avatar,
     );
 
-    final success = await AuthService.registerUser(user);
+    setState(() => isLoading = false);
 
-    setState(() {
-      isLoading = false;
-    });
-
-    if (success) {
+    if (user != null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text("Account created successfully!"),
+          content: Text('Account created successfully!'),
           backgroundColor: Colors.green,
-          duration: Duration(seconds: 2),
         ),
       );
-      
-      // Wait for 2 seconds then go back to login screen
-      await Future.delayed(const Duration(seconds: 2));
-      
-      // Clear form and go back to login
+
+      // Clear form
       nameController.clear();
       emailController.clear();
       passwordController.clear();
       confirmPasswordController.clear();
       phoneController.clear();
-      
-      // Navigate back to login screen
+
+      // Wait a moment then go back to login
+      await Future.delayed(const Duration(seconds: 1));
       Navigator.pop(context);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text("Registration failed. Email may already exist."),
+          content: Text('Registration failed. Email may already exist.'),
           backgroundColor: Colors.red,
-          duration: Duration(seconds: 2),
         ),
       );
     }
@@ -321,10 +307,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               }),
             ),
             const SizedBox(height: 8),
-            const Text(
-              "Avatar",
-              style: TextStyle(color: Colors.white70),
-            ),
+            const Text("Avatar", style: TextStyle(color: Colors.white70)),
             const SizedBox(height: 24),
 
             // Name Input
@@ -491,22 +474,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
 
             const SizedBox(height: 16),
-
-            // Language Icons
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CircleAvatar(
-                  radius: 14,
-                  backgroundImage: AssetImage("assets/images/amercanflag.png"),
-                ),
-                const SizedBox(width: 12),
-                CircleAvatar(
-                  radius: 14,
-                  backgroundImage: AssetImage("assets/images/egyptflag.jpg"),
-                ),
-              ],
-            ),
 
             const SizedBox(height: 24),
           ],
