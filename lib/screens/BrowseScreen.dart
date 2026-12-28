@@ -1,3 +1,4 @@
+import '../config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http; // package to call APIs
 import 'dart:convert'; // Used to convert JSON response to Dart objects
@@ -145,7 +146,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
       // Convert category name into TMDB genre id
       final genreId = _getTMDBGenreId(category);
       
-      final url = 'https://api.themoviedb.org/3/discover/movie?api_key=15d2ea6d0dc1d476efbca3eba2b9bbfb&with_genres=$genreId&sort_by=popularity.desc&page=1';
+      final url = 'https://api.themoviedb.org/3/discover/movie?api_key=$tmdbApiKey&with_genres=$genreId&sort_by=popularity.desc&page=1';
       
       // Send request
       final response = await http.get(

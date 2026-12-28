@@ -1,3 +1,4 @@
+import '../config.dart';
 import 'package:flutter/material.dart';
 import '../models/movie.dart';
 import 'package:http/http.dart' as http;
@@ -231,7 +232,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
     try {
       //hna byb3t asm el film ll TMDB w yrg3 list ll movies el mo4bha
       final searchUrl =
-          'https://api.themoviedb.org/3/search/movie?api_key=15d2ea6d0dc1d476efbca3eba2b9bbfb&query=${Uri.encodeComponent(widget.movie.title)}';
+          'https://api.themoviedb.org/3/search/movie?api_key=$tmdbApiKey&query=${Uri.encodeComponent(widget.movie.title)}';
       final searchResponse = await http.get(Uri.parse(searchUrl));
 
       if (searchResponse.statusCode == 200) {
@@ -245,7 +246,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
           final tmdbMovieId = results[0]['id'];
           //hna bngyb kol el videos el mortbta b el film
           final videosUrl =
-              'https://api.themoviedb.org/3/movie/$tmdbMovieId/videos?api_key=15d2ea6d0dc1d476efbca3eba2b9bbfb';
+              'https://api.themoviedb.org/3/movie/$tmdbMovieId/videos?api_key=$tmdbApiKey';
           final videosResponse = await http.get(Uri.parse(videosUrl));
 
           if (videosResponse.statusCode == 200) {
@@ -466,7 +467,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
       final encodedName = Uri.encodeComponent(actorName);
       final proxyUrl = 'https://corsproxy.io/?';
       final url =
-          'https://api.themoviedb.org/3/search/person?api_key=15d2ea6d0dc1d476efbca3eba2b9bbfb&query=$encodedName';
+          'https://api.themoviedb.org/3/search/person?api_key=$tmdbApiKey&query=$encodedName';
 
       final response = await http.get(
         Uri.parse('$proxyUrl${Uri.encodeComponent(url)}'),
@@ -495,7 +496,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
       final proxyUrl = 'https://corsproxy.io/?';
 
       final searchUrl =
-          'https://api.themoviedb.org/3/search/movie?api_key=15d2ea6d0dc1d476efbca3eba2b9bbfb&query=$encodedTitle';
+          'https://api.themoviedb.org/3/search/movie?api_key=$tmdbApiKey&query=$encodedTitle';
 
       final searchResponse = await http.get(
         Uri.parse('$proxyUrl${Uri.encodeComponent(searchUrl)}'),
@@ -509,7 +510,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
           final movieId = results[0]['id'];
 
           final imagesUrl =
-              'https://api.themoviedb.org/3/movie/$movieId/images?api_key=15d2ea6d0dc1d476efbca3eba2b9bbfb';
+              'https://api.themoviedb.org/3/movie/$movieId/images?api_key=$tmdbApiKey';
 
           final imagesResponse = await http.get(
             Uri.parse('$proxyUrl${Uri.encodeComponent(imagesUrl)}'),
@@ -549,7 +550,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
       final proxyUrl = 'https://corsproxy.io/?';
 
       final searchUrl =
-          'https://api.themoviedb.org/3/search/movie?api_key=15d2ea6d0dc1d476efbca3eba2b9bbfb&query=$encodedTitle&year=${widget.movie.year}';
+          'https://api.themoviedb.org/3/search/movie?api_key=$tmdbApiKey&query=$encodedTitle&year=${widget.movie.year}';
 
       final searchResponse = await http.get(
         Uri.parse('$proxyUrl${Uri.encodeComponent(searchUrl)}'),
@@ -563,7 +564,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
           final movieId = results[0]['id'];
 
           final detailsUrl =
-              'https://api.themoviedb.org/3/movie/$movieId?api_key=15d2ea6d0dc1d476efbca3eba2b9bbfb';
+              'https://api.themoviedb.org/3/movie/$movieId?api_key=$tmdbApiKey';
 
           final detailsResponse = await http.get(
             Uri.parse('$proxyUrl${Uri.encodeComponent(detailsUrl)}'),
@@ -584,7 +585,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
             );
 
             final creditsUrl =
-                'https://api.themoviedb.org/3/movie/$movieId/credits?api_key=15d2ea6d0dc1d476efbca3eba2b9bbfb';
+                'https://api.themoviedb.org/3/movie/$movieId/credits?api_key=$tmdbApiKey';
 
             final creditsResponse = await http.get(
               Uri.parse('$proxyUrl${Uri.encodeComponent(creditsUrl)}'),
@@ -707,7 +708,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
       final encodedTitle = Uri.encodeComponent(widget.movie.title);
       final proxyUrl = 'https://corsproxy.io/?';
       final searchUrl =
-          'https://api.themoviedb.org/3/search/movie?api_key=15d2ea6d0dc1d476efbca3eba2b9bbfb&query=$encodedTitle&year=${widget.movie.year}';
+          'https://api.themoviedb.org/3/search/movie?api_key=$tmdbApiKey&query=$encodedTitle&year=${widget.movie.year}';
 
       final searchResponse = await http.get(
         Uri.parse('$proxyUrl${Uri.encodeComponent(searchUrl)}'),
@@ -719,7 +720,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
         if (results != null && results.isNotEmpty) {
           final movieId = results[0]['id'];
           final similarUrl =
-              'https://api.themoviedb.org/3/movie/$movieId/similar?api_key=15d2ea6d0dc1d476efbca3eba2b9bbfb';
+              'https://api.themoviedb.org/3/movie/$movieId/similar?api_key=$tmdbApiKey';
 
           final similarResponse = await http.get(
             Uri.parse('$proxyUrl${Uri.encodeComponent(similarUrl)}'),
